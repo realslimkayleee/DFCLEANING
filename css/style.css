@@ -403,7 +403,7 @@
 
   /* Hero Section */
   .hero-section {
-    background-image: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%), linear-gradient(to bottom, rgba(219, 234, 254, 0.08) 0%, rgba(255, 255, 255, 0) 100%), url('../assets/hero-v5.png');
+    background-image: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%), linear-gradient(to bottom, rgba(219, 234, 254, 0.08) 0%, rgba(255, 255, 255, 0) 100%), url('../assets/hero-v5.webp');
     background-repeat: no-repeat;
     background-position: center 32%; /* Shift mansion down slightly more to support larger spacing */
     background-size: cover;
@@ -5198,6 +5198,105 @@ textarea.estimate-input {
     width: auto;
     max-width: none;
     padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   SERVICE DETAIL + FAQ SECTIONS (added 2026-08-24 for the SEO content work)
+   ==========================================================================
+   All selectors are df- prefixed on purpose: bare element selectors and
+   generic class names (.review-card etc.) leak into the SociableKit widgets,
+   see the guard block below. These rules are unlayered but scoped entirely
+   to df- classes, so they cannot land on anything that is not ours. */
+
+.df-detail {
+  padding: 4.5rem 0;
+}
+
+.df-detail--alt {
+  background-color: var(--color-gray-light);
+}
+
+.df-detail-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.df-detail-kicker {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  margin-bottom: 0.75rem;
+}
+
+.df-faq-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--color-navy-dark);
+  margin-bottom: 2.5rem;
+}
+
+.df-qa + .df-qa {
+  margin-top: 2.75rem;
+}
+
+.df-qa a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.df-qa a:hover {
+  color: var(--color-blue-hover);
+}
+
+.df-qa h2,
+.df-qa h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--color-navy-dark);
+  margin-bottom: 0.9rem;
+}
+
+.df-qa p {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+}
+
+.df-qa p:last-child {
+  margin-bottom: 0;
+}
+
+.df-qa ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+}
+
+.df-qa ul li {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--color-text-main);
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .df-detail {
+    padding: 3rem 0;
+  }
+
+  .df-qa + .df-qa {
+    margin-top: 2.25rem;
   }
 }
 
