@@ -50,7 +50,7 @@ class SiteHeader extends HTMLElement {
       <div class="container nav-wrapper">
         <!-- Logo -->
         <a href="${rootPath}index.html" class="logo-link" id="logo-home-link" aria-label="DF Cleaning Homepage">
-          <img src="${rootPath}assets/logo2.png" alt="DF Cleaning Logo">
+          <img src="${rootPath}assets/logo2.webp" alt="DF Cleaning Logo">
         </a>
 
         <!-- Desktop & Tablet Navigation -->
@@ -146,7 +146,7 @@ class SiteFooter extends HTMLElement {
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="${rootPath}index.html" class="footer-logo-link" aria-label="DF Cleaning Homepage">
-            <img src="${rootPath}assets/logo2.png" alt="DF Cleaning Logo">
+            <img src="${rootPath}assets/logo2.webp" alt="DF Cleaning Logo">
           </a>
           <p>Professional residential and commercial cleaning services across Texas.</p>
           <div class="footer-socials" aria-label="Quick contact links">
@@ -179,7 +179,10 @@ class SiteFooter extends HTMLElement {
           <h3>Contact Information</h3>
           <ul>
             <li><span>Phone</span><a href="tel:+17373679177">(737) 367-9177</a></li>
-            <li><span>Service Area</span><span>Texas</span></li>
+            <!-- Street address matches the LocalBusiness JSON-LD in index.html.
+                 If the business address ever changes, update BOTH places. -->
+            <li><span>Address</span><span>1719 Adina St, Austin, TX 78721</span></li>
+            <li><span>Service Area</span><span>Austin, Houston &amp; Dallas, TX</span></li>
           </ul>
         </div>
       </div>
