@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
 
+/* Christmas seasonal theme (colors + snowfall). Delete this line to turn it off. */
+@import url("seasonal-christmas.css");
+
+/* Typography experiment: Libre Baskerville + Inter. Delete this line to return to the original fonts. */
+@import url("typography-editorial.css");
+
 /* ==========================================================================
    CASCADE LAYERS DEFINITION
    ========================================================================== */
@@ -403,7 +409,10 @@
 
   /* Hero Section */
   .hero-section {
-    background-image: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%), linear-gradient(to bottom, rgba(219, 234, 254, 0.08) 0%, rgba(255, 255, 255, 0) 100%), url('../assets/hero-v5.png');
+    /* Holiday hero image. Summer original: url('../assets/hero-v5.png'), and the second layer was
+       linear-gradient(to bottom, rgba(219, 234, 254, 0.08) 0%, rgba(255, 255, 255, 0) 100%).
+       That layer is stronger now so the nav, logo and headline stay readable over the dark blue sky. */
+    background-image: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%), linear-gradient(to bottom, rgba(240, 246, 255, 0.82) 0%, rgba(240, 246, 255, 0.55) 26%, rgba(240, 246, 255, 0) 52%), url('../assets/hero-christmas.png');
     background-repeat: no-repeat;
     background-position: center 32%; /* Shift mansion down slightly more to support larger spacing */
     background-size: cover;
@@ -418,6 +427,100 @@
     position: relative;
     overflow: hidden;
     box-sizing: border-box;
+  }
+
+  /* Desktop and tablet: fit the holiday image to the first screen.
+     The hidden quote form makes the hero taller than the screen, so "cover" would scale
+     the photo to that taller box and push the bottom of the house below the fold.
+     The photo is sized to the viewport instead (the header floats over the hero, so 100dvh is
+     the visible height), keeping its 1672x941 ratio. Its bottom edge sits at the bottom of the
+     screen, and any crop comes off the sky. Below the photo, a snow-blue fade fills the rest of
+     the hero where the quote form appears on scroll. Mobile keeps the original behavior. */
+  @media (min-width: 769px) {
+    .hero-section {
+      --hero-photo-height: max(calc(100vw * 941 / 1672), 100dvh);
+      background-image:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%),
+        linear-gradient(to bottom, rgba(240, 246, 255, 0.82) 0%, rgba(240, 246, 255, 0.55) 26%, rgba(240, 246, 255, 0) 52%),
+        linear-gradient(to bottom, rgba(90, 119, 188, 0) calc(100dvh - 2rem), rgb(90, 119, 188) 100dvh, rgba(90, 119, 188, 0) 100dvh),
+        url('../assets/hero-christmas.png'),
+        linear-gradient(to bottom, rgb(90, 119, 188) 100dvh, hsl(210, 100%, 98%) 100%); /* ends on the team section's top color */
+      background-size: 100% 100dvh, 100% 100dvh, cover, max(100vw, calc(100dvh * 1672 / 941)) auto, cover;
+      background-position: center top, center top, center, center calc(100dvh - var(--hero-photo-height)), center;
+    }
+  }
+
+  /* ---- Seasonal snowfall overlay (homepage hero, Request Estimate page) ----
+     Hidden by default; css/seasonal-christmas.css switches it on. Driven by js/seasonal-snow.js.
+     White flakes on pure black, blended with "screen": black disappears, flakes stay.
+     Stacking inside the section: background photo/gradient -> snow (z 0) -> content (z 1+),
+     so the snow always sits behind the hero text and the scroll-triggered quote form. */
+  .seasonal-snow,
+  .seasonal-snow-toggle {
+    display: none;
+  }
+
+  .seasonal-snow {
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    mix-blend-mode: screen;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.35s linear;
+    z-index: 0;
+  }
+
+  .seasonal-snow.is-playing {
+    opacity: calc(var(--snow-strength, 0.7) * var(--snow-fade, 1));
+  }
+
+  /* Keyboard-accessible pause control: hidden until focused (skip-link pattern) */
+  .seasonal-snow-toggle {
+    background-color: rgba(20, 39, 68, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    color: var(--color-white);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1.25rem;
+    padding: 0.55rem 1rem;
+    position: absolute;
+    z-index: 5;
+  }
+
+  .seasonal-snow-toggle:not(:focus-visible) {
+    clip-path: inset(50%);
+    block-size: 1px;
+    inline-size: 1px;
+    overflow: hidden;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .seasonal-snow-toggle:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+  }
+
+  .hero-section {
+    isolation: isolate; /* keeps the snow blend inside the hero */
+  }
+
+  .hero-section > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-snow {
+      display: none !important;
+    }
   }
 
   .hero-badge {
@@ -492,18 +595,7 @@
     margin-block-start: 0.2rem; /* Slightly reduced margin */
   }
 
-  .hero-title em::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 4px;
-    width: 100%;
-    height: 3px;
-    background-color: var(--color-yellow);
-    z-index: -1;
-    transform: skewX(-15deg);
-    border-radius: 4px;
-  }
+  /* The yellow underline under "Better living." was removed (Dec 2026) for a cleaner, editorial hero. */
 
   .hero-desc {
     font-family: var(--font-sans);
@@ -523,6 +615,23 @@
     flex-direction: column;
     align-items: center;
     gap: 0.08rem;
+  }
+
+  /* Hero text group sits a little lower under the nav (Dec 2026). Relative offset only:
+     the hero, its photo and the quote form below keep their exact size and position. */
+  .hero-section .hero-badge,
+  .hero-section .hero-title,
+  .hero-section .hero-service-areas {
+    position: relative;
+    inset-block-start: 1.4rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero-section .hero-badge,
+    .hero-section .hero-title,
+    .hero-section .hero-service-areas {
+      inset-block-start: 0.9rem;
+    }
   }
 
   .hero-service-eyebrow {
@@ -605,18 +714,19 @@
     pointer-events: none;
   }
 
+  /* Heading block sits centered above the photo row */
   .team-preview .container {
-    align-items: center;
     display: grid;
-    gap: clamp(2.25rem, 5vw, 4.5rem);
-    grid-template-columns: minmax(250px, 0.72fr) minmax(590px, 1.42fr);
+    gap: clamp(2rem, 3.5vw, 3rem);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     position: relative;
     z-index: 1;
   }
 
   .team-preview-header {
-    margin: 0;
-    max-inline-size: 420px;
+    margin: 0 auto;
+    max-inline-size: 640px;
     position: relative;
     text-align: center;
   }
@@ -628,7 +738,7 @@
     block-size: 3px;
     background: linear-gradient(90deg, var(--color-blue), var(--color-teal));
     border-radius: 999px;
-    margin-block-end: 1.15rem;
+    margin: 0 auto 1.15rem;
   }
 
   .team-preview-title {
@@ -638,7 +748,8 @@
     font-weight: 800;
     letter-spacing: 0;
     line-height: 1.08;
-    max-inline-size: 430px;
+    margin-inline: auto;
+    max-inline-size: 640px;
     text-wrap: balance;
   }
 
@@ -654,8 +765,8 @@
     color: var(--color-text-main);
     font-size: clamp(0.92rem, 0.86rem + 0.22vw, 1rem);
     line-height: 1.55;
-    margin: 0.9rem 0 0;
-    max-inline-size: 380px;
+    margin: 0.9rem auto 0;
+    max-inline-size: 540px;
     text-wrap: pretty;
   }
 
@@ -676,19 +787,18 @@
     transform: translateX(3px);
   }
 
+  /* Portraits are 4:5 and the group photo is 3:2. A 1 : 1.875 : 1 column split gives all
+     three photos the same height without cropping the group photo. */
   .team-showcase-grid {
-    align-items: stretch;
+    align-items: stretch; /* equal card heights even if a name wraps */
     display: grid;
-    gap: 0.3rem;
-    grid-template-columns: 200px 380px 200px;
-    justify-content: flex-end;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.875fr) minmax(0, 1fr);
     isolation: isolate;
     margin-inline: auto;
-    margin-block-end: 5rem;
-    max-inline-size: 800px;
+    max-inline-size: 1080px;
     position: relative;
     width: 100%;
-    padding-right: 2rem;
   }
 
   .team-showcase-grid::after {
@@ -727,28 +837,45 @@
   }
 
   /* Darwin blue card removed */
-  .team-showcase-grid .about-leader-card--darwin,
-  .team-showcase-grid .about-leader-card--alejandra {
-    max-width: 350px;
-    margin: 0 auto;
-    height: 500px;
-    display: flex;
-    flex-direction: column;
+  .team-showcase-grid .about-leader-card {
+    border-radius: 22px;
+    height: auto;
+    margin: 0;
+    max-width: none;
+    width: 100%;
   }
 
-  .team-showcase-grid .about-leader-card--team {
-    max-width: 590px;
-    margin: 0 auto;
-    height: 500px;
-    display: flex;
-    flex-direction: column;
+  .team-showcase-grid .about-leader-card img {
+    block-size: auto;
+    flex: none;
+    object-fit: cover;
   }
 
   .team-showcase-grid .about-leader-card--darwin img,
-  .team-showcase-grid .about-leader-card--alejandra img,
+  .team-showcase-grid .about-leader-card--alejandra img {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Darwin's and Alejandra's portraits: keep the head and shoulders in frame */
+  .team-showcase-grid .about-leader-card--darwin img {
+    object-position: center 18%;
+  }
+
+  .team-showcase-grid .about-leader-card--alejandra img {
+    object-position: center 30%;
+  }
+
+  /* Group photo shows at its natural 3:2, uncropped */
   .team-showcase-grid .about-leader-card--team img {
-    height: 400px;
-    object-fit: cover;
+    aspect-ratio: 3 / 2;
+    object-position: center;
+  }
+
+  .team-showcase-grid .about-leader-meta {
+    flex: 1 1 auto;
+    height: auto;
+    min-block-size: 84px;
+    padding: 0.85rem 1rem;
   }
 
   .team-person-card--alejandra::before {
@@ -1165,7 +1292,7 @@
   .estimate-section {
     background: linear-gradient(135deg, hsl(211, 100%, 31%) 0%, hsl(207, 94%, 25%) 48%, hsl(184, 77%, 30%) 100%);
     overflow: hidden;
-    padding-block: clamp(4.2rem, 6vw, 6.25rem);
+    padding-block: clamp(2.5rem, 6dvh, 4rem);
     position: relative;
   }
 
@@ -1235,10 +1362,10 @@
     border-radius: 0;
     box-shadow: none;
     display: grid;
-    gap: clamp(2.25rem, 5vw, 5.25rem);
-    grid-template-columns: minmax(280px, 0.86fr) minmax(520px, 1.14fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(280px, 0.9fr) minmax(520px, 1.1fr);
     margin: 0 auto;
-    max-inline-size: 1160px;
+    max-inline-size: 1120px;
     padding: 0;
     position: relative;
   }
@@ -1252,18 +1379,6 @@
     padding: 0;
   }
 
-  .estimate-icon {
-    align-items: center;
-    background: rgba(239, 247, 255, 0.12);
-    block-size: 52px;
-    border: 1px solid rgba(239, 247, 255, 0.22);
-    border-radius: 50%;
-    color: var(--color-white);
-    display: inline-flex;
-    inline-size: 52px;
-    justify-content: center;
-    margin-block-end: 1.1rem;
-  }
 
   .estimate-intro h3 {
     color: var(--color-navy-dark);
@@ -1280,6 +1395,13 @@
     line-height: 1.55;
     margin-block-start: 0.65rem;
     max-inline-size: 330px;
+  }
+
+  /* Homepage quote section: more air between "Let's Make Your Space Spotless" and the line under it.
+     (.estimate-intro p above is more specific than .estimate-subtitle, so it set this gap to ~10px.) */
+  .estimate-intro .estimate-subtitle {
+    line-height: 1.6;
+    margin-block-start: 1.375rem;
   }
 
   .estimate-service-list {
@@ -2353,6 +2475,12 @@
     align-items: stretch;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: 680px;
+  }
+
+  .team-showcase-grid .about-leader-card--team {
+    grid-column: 1 / -1;
+    order: -1;
   }
 
   .team-person-card--alejandra {
@@ -2593,10 +2721,9 @@
   }
 
   .team-showcase-grid {
-    grid-template-columns: 1fr;
-    gap: 0.3rem !important;
+    gap: 0.9rem !important;
     width: 100% !important;
-    max-width: 320px !important;
+    max-width: 560px !important;
     margin-inline: auto !important;
     justify-self: center !important;
     padding: 0 !important;
@@ -2745,12 +2872,14 @@
   }
 
   .team-showcase-grid {
-    grid-template-columns: 1fr;
     margin-inline: auto;
-    max-width: 400px;
-    max-inline-size: 400px;
     justify-self: center;
     width: 100%;
+  }
+
+  .team-showcase-grid .about-leader-meta {
+    min-block-size: 72px;
+    padding: 0.7rem 0.5rem;
   }
 
   .team-main-photo {
@@ -2781,10 +2910,6 @@
     max-inline-size: 340px;
   }
 
-  .estimate-icon {
-    block-size: 50px;
-    inline-size: 50px;
-  }
 
   .estimate-field input,
   .estimate-field textarea {
@@ -4063,6 +4188,14 @@
   bottom: 1.5rem;
   max-width: 900px;
 }
+/* Desktop: the hero text group was lowered by 1.4rem (see .hero-section .hero-title), so the
+   form follows by the same amount and keeps its original gap below "Austin · Houston · Dallas".
+   On phones the form already sits far enough below. */
+@media (min-width: 769px) {
+  #sticky-quote-form {
+    bottom: calc(1.5rem - 1.4rem);
+  }
+}
 @media (max-width: 768px) {
   #sticky-quote-form {
     padding: 1.5rem;
@@ -4113,6 +4246,74 @@
 }
 #sticky-quote-form > div > form > div:nth-child(6) { /* The submit button container */
   margin-block-start: 0.5rem !important;
+}
+
+/* ---- Homepage hero form: intro + tighter spacing (Dec 2026) ----
+   Scoped to #sticky-quote-form only; the estimate page and the bottom-of-homepage form are not affected.
+   The intro's height is paid for by trimming empty space (padding above the fields, the gap above
+   the button, padding below it), so the form is no taller than before on desktop. */
+#sticky-quote-form .hero-form-intro {
+  text-align: center;
+  margin-block-end: 0.7rem;
+}
+
+#sticky-quote-form .hero-form-intro .hero-form-intro__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.2rem + 0.45vw, 1.6rem) !important;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--color-navy-dark);
+  margin: 0 !important;
+}
+
+#sticky-quote-form .hero-form-intro .hero-form-intro__text {
+  font-family: var(--font-sans);
+  font-size: 0.9rem !important;
+  line-height: 1.5;
+  color: var(--color-text-main);
+  opacity: 0.85;
+  max-inline-size: 34rem;
+  margin: 0.2rem auto 0 !important;
+  text-wrap: balance;
+}
+
+#sticky-quote-form {
+  padding-block: 1.4rem 1.35rem;
+}
+
+/* A little less space between field rows (fields themselves keep their size) */
+#sticky-quote-form .form-row {
+  margin-bottom: 0.3rem;
+}
+
+#sticky-quote-form .form-submit-row {
+  margin-block-start: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  #sticky-quote-form {
+    padding-block: 1.1rem 1.1rem;
+  }
+
+  /* Stacked field pairs (First/Last name, Email/Phone): the row's 1rem gap
+     becomes vertical space here, so it is tightened to match the other fields */
+  #sticky-quote-form .form-row {
+    row-gap: 0.35rem;
+    margin-bottom: 0.15rem;
+  }
+
+  #sticky-quote-form .form-group {
+    margin-bottom: 0.4rem;
+  }
+
+  #sticky-quote-form .hero-form-intro {
+    margin-block-end: 0.55rem;
+  }
+
+  #sticky-quote-form .hero-form-intro .hero-form-intro__text {
+    font-size: 0.85rem !important;
+  }
 }
 
 /* GLOBAL PAGE BACKGROUND (About page style) */
@@ -4405,6 +4606,103 @@ body.global-bg .global-form-section {
   object-position: center center;
 }
 
+/* Portrait (9:16) video variant: Window Washing and Move-In / Move-Out pages.
+   A narrower, centred grid: the text column is capped and the video column is sized to the
+   video, so the two sit together as one composition instead of at opposite edges.
+   The video's height is capped by the viewport so the hero stays one screen tall. */
+.service-hero-layout--video {
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  grid-template-columns: minmax(0, 620px) auto;
+  inline-size: 100%; /* the hero is a flex row; without this the layout shrinks to the video's width */
+  justify-content: center;
+  max-inline-size: 1120px;
+}
+
+/* Lighter frame: a hairline edge and soft shadow instead of a thick white border */
+.service-hero-image--video {
+  background-color: transparent;
+  border: 0;
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgba(20, 39, 68, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.65);
+  justify-self: center;
+  padding: 0;
+}
+
+.service-hero-image--video::before {
+  border-radius: 30px;
+  inset: 1.75rem -1.75rem -1.75rem 1.75rem;
+}
+
+.service-hero-video {
+  aspect-ratio: 9 / 16;
+  background-color: var(--color-navy-dark);
+  block-size: min(600px, calc(100dvh - 16rem));
+  border-radius: 26px;
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  min-block-size: 420px;
+  object-fit: cover; /* same 9:16 ratio as the footage, so nothing is cropped */
+}
+
+/* Minimal playback controls (added by js/main.js; native controls remain if JS is unavailable) */
+.service-video-controls {
+  display: flex;
+  gap: 0.5rem;
+  inset-block-end: 0.9rem;
+  inset-inline-end: 0.9rem;
+  position: absolute;
+  z-index: 2;
+}
+
+.service-video-btn {
+  align-items: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(20, 39, 68, 0.55);
+  block-size: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  color: var(--color-white);
+  cursor: pointer;
+  display: inline-flex;
+  inline-size: 40px;
+  justify-content: center;
+  padding: 0;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.service-video-btn:hover {
+  background-color: rgba(20, 39, 68, 0.8);
+  transform: translateY(-1px);
+}
+
+.service-video-btn:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.service-video-btn svg {
+  block-size: 18px;
+  inline-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .service-hero-layout--video {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-hero-image--video {
+    inline-size: min(100%, 340px);
+  }
+
+  .service-hero-video {
+    block-size: auto;
+    inline-size: 100%;
+    min-block-size: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .service-hero-page {
     min-block-size: auto;
@@ -4458,6 +4756,132 @@ body.global-bg .global-form-section {
   margin: 0 auto;
   border: 2px solid var(--color-teal) !important;
   padding: 1rem;
+}
+
+/* Submit button row (was an inline style in js/main.js; same values) */
+.form-submit-row {
+  text-align: center;
+  margin-block-start: 2rem;
+}
+
+/* =========================================
+   COMPACT ESTIMATE FORMS
+   Estimate page and homepage "Get a Free Quote" section only.
+   The hidden hero quote form does not use .estimate-form-wrapper and is unchanged.
+   ========================================= */
+.estimate-form-wrapper--page {
+  padding: 1.25rem 1.4rem;
+}
+
+.estimate-form-wrapper--inline {
+  padding: 1.4rem 1.6rem 1.5rem;
+}
+
+/* Rows and groups each added a 1.5rem bottom margin, so fields were ~48px apart */
+.estimate-form-wrapper .form-row {
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.estimate-form-wrapper .form-row > .form-group,
+.estimate-form-wrapper .form-group:last-child {
+  margin-block-end: 0;
+}
+
+.estimate-form-wrapper .form-group {
+  margin-block-end: 0.8rem;
+}
+
+.estimate-form-wrapper .address-row {
+  gap: 0.6rem;
+  margin-bottom: 0;
+}
+
+.estimate-form-wrapper .form-label {
+  font-size: 0.85rem;
+  margin-block-end: 0.3rem;
+}
+
+.estimate-form-wrapper .form-control {
+  min-block-size: 44px; /* comfortable touch target */
+  padding: 0.55rem 0.95rem;
+}
+
+.estimate-form-wrapper textarea.form-control {
+  block-size: 4.75rem;
+  min-block-size: 4.75rem;
+  resize: vertical;
+}
+
+.estimate-form-wrapper .form-submit-row {
+  margin-block-start: 1.1rem;
+}
+
+/* Small phones: address fields in a 2x2 grid so "Street" and "Zip Code" aren't cut off */
+@media (max-width: 480px) {
+  .estimate-form-wrapper .address-row {
+    flex-wrap: wrap;
+  }
+
+  .estimate-form-wrapper .address-row .form-control {
+    flex: 1 1 calc(50% - 0.3rem);
+  }
+}
+
+/* Homepage form title ("Get a Free Quote") uses inline styles; tighten only its spacing */
+.estimate-form-wrapper--inline > div:first-child {
+  margin-block-end: 0.9rem !important;
+}
+
+.estimate-form-wrapper--inline > div:first-child h2 {
+  margin: 0;
+}
+
+.estimate-form-wrapper--inline > div:first-child p {
+  margin-block-start: 0.25rem !important;
+}
+
+/* Short desktop screens (e.g. 1366x768): a little tighter so the button stays in view */
+@media (min-width: 901px) and (max-height: 820px) {
+  .estimate-section {
+    padding-block: 1.25rem;
+  }
+
+  .estimate-form-wrapper--page,
+  .estimate-form-wrapper--inline {
+    padding: 0.9rem 1.2rem 0.95rem;
+  }
+
+  .estimate-form-wrapper--inline > div:first-child {
+    margin-block-end: 0.6rem !important;
+  }
+
+  .estimate-form-wrapper--inline > div:first-child h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .estimate-form-wrapper .form-row {
+    gap: 0.6rem 0.9rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .estimate-form-wrapper .form-group {
+    margin-block-end: 0.55rem;
+  }
+
+  .estimate-form-wrapper .form-control {
+    min-block-size: 40px;
+    padding-block: 0.45rem;
+  }
+
+  .estimate-form-wrapper textarea.form-control {
+    block-size: 3.6rem;
+    min-block-size: 3.6rem;
+  }
+
+  .estimate-form-wrapper .form-submit-row {
+    margin-block-start: 0.75rem;
+  }
 }
 
 #sticky-quote-form {
@@ -4629,12 +5053,13 @@ form .btn-primary:hover {
    ========================================= */
 .ep-page-wrapper {
   position: relative;
-  min-height: 100vh;
-  padding: 8.5rem 2rem 2rem;
+  min-height: 100dvh;
+  /* 8.1rem clears the fixed review bar + nav (129px) */
+  padding: calc(8.1rem + clamp(0.75rem, 2.5dvh, 1.75rem)) 2rem clamp(1rem, 3dvh, 2rem);
   background-color: var(--color-ice);
   overflow: hidden;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 }
 
@@ -4666,11 +5091,11 @@ form .btn-primary:hover {
 .ep-container {
   position: relative;
   z-index: 2;
-  max-width: 1300px;
+  max-width: 1200px;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 4rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 
@@ -4678,7 +5103,7 @@ form .btn-primary:hover {
 .ep-info-panel {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
   min-width: 0;
 }
 
@@ -4702,7 +5127,8 @@ form .btn-primary:hover {
 .ep-contact-cards {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+  max-width: 460px;
 }
 
 .ep-card {
@@ -4710,10 +5136,10 @@ form .btn-primary:hover {
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 1);
   border-radius: 1.25rem;
-  padding: 1.5rem;
+  padding: 1.1rem 1.4rem;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
@@ -4763,7 +5189,7 @@ form .btn-primary:hover {
 .ep-form-card {
   background-color: var(--color-teal); /* Form card now turquoise */
   border-radius: 2rem;
-  padding: 1.25rem 2rem;
+  padding: 1.5rem 1.75rem 1.75rem;
   box-shadow: 0 25px 60px rgba(10, 36, 66, 0.08), 0 5px 15px rgba(0, 0, 0, 0.03);
   border: 1px solid var(--color-border);
   min-width: 0;
@@ -4771,6 +5197,10 @@ form .btn-primary:hover {
 
 .ep-form-header {
   margin-bottom: 1rem;
+}
+
+.ep-form-header p[style] {
+  margin-bottom: 0 !important; /* inline 1rem in estimate.html; the header margin already spaces it */
 }
 
 .ep-form-header .icon-wrap {
@@ -4787,14 +5217,15 @@ form .btn-primary:hover {
 
 .ep-form-header h2 {
   font-family: var(--font-sans);
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem);
   font-weight: 800;
   color: var(--color-navy-dark);
-  margin-bottom: 0.5rem;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
 }
 
 .ep-form-header p {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--color-text-main);
   line-height: 1.5;
   margin: 0;
@@ -4939,6 +5370,66 @@ textarea.estimate-input {
   
   .btn-ep-secondary, .btn-ep-primary {
     width: 100%;
+  }
+}
+
+/* Estimate page on laptop-height screens (up to 920px tall, e.g. 1366x768, 1470x831, 1440x900):
+   keep the whole form card in view with breathing room above and below it.
+   Top padding = fixed header (8.1rem / 129px) + 1rem; at least 1.75rem (28px) below the card.
+   The wrapper centres the content between these, so taller screens get more space on both sides.
+   Placed after the base .ep-* rules so it takes effect. */
+@media (min-width: 851px) and (max-height: 920px) {
+  .ep-page-wrapper {
+    padding-block: 9.1rem 1.75rem;
+  }
+
+  .ep-form-card .estimate-form-wrapper--page {
+    padding: 0.9rem 1.2rem 0.95rem;
+  }
+
+  .ep-form-card .form-row {
+    gap: 0.6rem 0.9rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .ep-form-card .form-group {
+    margin-block-end: 0.55rem;
+  }
+
+  .ep-form-card .form-row > .form-group,
+  .ep-form-card .form-group:last-child {
+    margin-block-end: 0;
+  }
+
+  .ep-form-card .form-control {
+    min-block-size: 40px;
+    padding-block: 0.45rem;
+  }
+
+  .ep-form-card textarea.form-control {
+    block-size: 3.6rem;
+    min-block-size: 3.6rem;
+  }
+
+  .ep-form-card .form-submit-row {
+    margin-block-start: 0.75rem;
+  }
+
+  .ep-form-card {
+    padding: 0.95rem 1.4rem 1rem;
+  }
+
+  .ep-form-header {
+    margin-bottom: 0.6rem;
+  }
+
+  .ep-form-header h2 {
+    font-size: 1.55rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .ep-headline-group h1 {
+    font-size: clamp(3rem, 4.4vw, 4rem);
   }
 }
 

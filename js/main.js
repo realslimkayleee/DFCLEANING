@@ -349,7 +349,7 @@ class SiteContactForm extends HTMLElement {
           </div>
 
           <!-- Submit Button -->
-          <div style="text-align: center; margin-block-start: 2rem;">
+          <div class="form-submit-row">
             <button type="submit" class="btn btn-primary" style="inline-size: 100%; max-inline-size: 300px;">
               Submit Request
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -361,16 +361,22 @@ class SiteContactForm extends HTMLElement {
         </form>`;
     
     if (isHero) {
-      this.innerHTML = formHtml;
+      // Homepage hero form only: a short intro and a benefit-led button label.
+      // The other variants (estimate page, inline) are untouched.
+      const heroIntroHtml = `<div class="hero-form-intro">
+          <h2 class="hero-form-intro__title">Get Your Free Estimate</h2>
+          <p class="hero-form-intro__text">Tell us a little about your space, and we'll provide a personalized cleaning estimate.</p>
+        </div>`;
+      this.innerHTML = heroIntroHtml + formHtml.replace("Submit Request", "Get My Free Estimate");
     } else if (isEstimatePage) {
       this.innerHTML = `
-        <div class="estimate-form-wrapper" style="background-color: var(--color-blue-light); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); padding: 1rem; border: 2px solid var(--color-teal);">
+        <div class="estimate-form-wrapper estimate-form-wrapper--page" style="background-color: var(--color-blue-light); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 2px solid var(--color-teal);">
           ${formHtml}
         </div>
       `;
     } else if (isInline) {
       this.innerHTML = `
-        <div class="estimate-form-wrapper" style="background-color: var(--color-blue-light); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); padding: 2rem; border: 2px solid var(--color-teal);">
+        <div class="estimate-form-wrapper estimate-form-wrapper--inline" style="background-color: var(--color-blue-light); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 2px solid var(--color-teal);">
           ${formTitleHtml}
           ${formHtml}
         </div>
@@ -443,3 +449,100 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+/* =========================================================
+   Service page videos (Window Washing, Move-In / Move-Out)
+   Muted autoplay while on screen, looping, paused when scrolled away or when the tab is hidden.
+   Swaps the native controls for two minimal buttons: play/pause and sound on/off.
+   With prefers-reduced-motion the video stays paused until the visitor presses play.
+   If autoplay is blocked, the poster stays and the play button is shown.
+   ========================================================= */
+(function () {
+  const videos = document.querySelectorAll('.service-hero-video');
+  if (!videos.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const icons = {
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    muted: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+  };
+
+  videos.forEach((video) => {
+    const frame = video.closest('figure') || video.parentElement;
+
+    video.controls = false;
+    video.removeAttribute('controls');
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const controls = document.createElement('div');
+    controls.className = 'service-video-controls';
+    controls.innerHTML =
+      '<button type="button" class="service-video-btn" data-video-action="play"></button>' +
+      '<button type="button" class="service-video-btn" data-video-action="sound" aria-pressed="false"></button>';
+    frame.appendChild(controls);
+    const playBtn = controls.querySelector('[data-video-action="play"]');
+    const soundBtn = controls.querySelector('[data-video-action="sound"]');
+
+    // Pausing by the visitor (or reduced motion) is remembered so scrolling doesn't restart it.
+    let userPaused = reduceMotion.matches;
+    let onScreen = false;
+
+    const render = () => {
+      const paused = video.paused;
+      playBtn.innerHTML = paused ? icons.play : icons.pause;
+      playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+      soundBtn.innerHTML = video.muted ? icons.muted : icons.sound;
+      soundBtn.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+      soundBtn.setAttribute('aria-pressed', String(!video.muted));
+    };
+
+    const tryPlay = () => {
+      if (userPaused || !onScreen || document.hidden) return;
+      const attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(render); // autoplay blocked: keep poster, show play button
+    };
+
+    playBtn.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        const attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(render);
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+
+    soundBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) {
+        userPaused = false;
+        video.play().catch(render);
+      }
+    });
+
+    ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, render));
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+          if (onScreen) tryPlay(); else video.pause();
+        });
+      }, { threshold: [0, 0.35, 0.6] }).observe(video);
+    } else {
+      onScreen = true;
+      tryPlay();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) video.pause(); else tryPlay();
+    });
+
+    render();
+  });
+})();

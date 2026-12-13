@@ -1,0 +1,585 @@
+/* =========================================================================
+   DF CLEANING: CHRISTMAS SEASONAL THEME
+   -------------------------------------------------------------------------
+   Loaded by ONE line at the top of css/style.css:
+       @import url("seasonal-christmas.css");
+   Delete (or comment out) that line to turn off ALL of the following at once:
+     - the periwinkle seasonal colors
+     - the snowfall on the homepage hero and Request Estimate page
+     - the Request Estimate gradient background (the original house photo returns)
+   Nothing else needs to change; the original colors in style.css are untouched.
+
+   How it works: this file is imported before the rest of style.css and is not in a
+   cascade layer. Overrides are prefixed with ":root" so they outrank the original
+   rules of the same selector regardless of source order.
+   ========================================================================= */
+
+/* ---- Snowfall: switch on the hidden overlay (see js/seasonal-snow.js) ---- */
+:root .seasonal-snow {
+  display: block;
+}
+
+:root .seasonal-snow-toggle {
+  display: inline-block;
+}
+
+:root .seasonal-snow-toggle[hidden] {
+  display: none;
+}
+
+/* Snow density per section (0 = invisible, 1 = full stock footage) */
+:root #home-hero .seasonal-snow {
+  --snow-strength: 0.7;
+}
+
+/* =========================================================================
+   SEASONAL PALETTE: winter twilight / periwinkle, taken from the Christmas hero photo.
+   Colors only: no layout, size or content changes. The DF Cleaning logo, the main
+   teal "Get a Quote" / "Call Now" buttons, the navigation and the hero's scroll-triggered
+   form keep their original colors so the brand stays recognisable.
+   ========================================================================= */
+:root {
+  --season-navy: #142744;            /* deep twilight navy */
+  --season-twilight: #526fa8;        /* muted twilight blue: white text on it = 5.0:1 */
+  --season-twilight-dark: #415b91;   /* hover / pressed */
+  --season-periwinkle: #8c9fd9;      /* classic periwinkle */
+  --season-periwinkle-soft: #b7c5ec; /* soft periwinkle */
+  --season-ice: #e5ecfa;             /* pale icy blue */
+  --season-white: #f5f8ff;           /* winter white */
+  --season-periwinkle-rgb: 140, 159, 217;
+  --season-twilight-rgb: 82, 111, 168;
+}
+
+/* ---- Page background glows: teal glows become periwinkle ---- */
+:root body {
+  background:
+    radial-gradient(circle at 8% 18%, rgba(var(--season-periwinkle-rgb), 0.18) 0%, transparent 24rem),
+    radial-gradient(circle at 92% 12%, rgba(0, 86, 179, 0.12) 0%, transparent 26rem),
+    radial-gradient(circle at 50% 92%, rgba(183, 197, 236, 0.46) 0%, transparent 28rem),
+    linear-gradient(180deg, var(--season-white) 0%, var(--season-ice) 100%);
+}
+
+:root body.global-bg {
+  background:
+    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.38) 30%, transparent 54%),
+    radial-gradient(circle at 92% 18%, rgba(var(--season-periwinkle-rgb), 0.3) 0%, transparent 25rem),
+    radial-gradient(circle at 8% 78%, rgba(var(--season-twilight-rgb), 0.16) 0%, transparent 23rem),
+    radial-gradient(circle at 55% 58%, rgba(183, 197, 236, 0.42) 0%, transparent 30rem),
+    radial-gradient(circle at 76% 82%, rgba(var(--season-periwinkle-rgb), 0.18) 0%, transparent 24rem),
+    linear-gradient(180deg, var(--season-white) 0%, var(--season-ice) 48%, #e8eefb 100%);
+  background-attachment: fixed;
+}
+
+:root body.global-bg .services-page-container {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(var(--season-periwinkle-rgb), 0.26) 0%, transparent 20rem),
+    radial-gradient(circle at 54% 74%, rgba(var(--season-periwinkle-rgb), 0.15) 0%, transparent 24rem),
+    radial-gradient(circle at 8% 88%, rgba(var(--season-twilight-rgb), 0.13) 0%, transparent 22rem),
+    linear-gradient(180deg, rgba(245, 248, 255, 0.94) 0%, rgba(229, 236, 250, 0.8) 58%, rgba(245, 248, 255, 0.95) 100%) !important;
+}
+
+/* ---- Section backgrounds ---- */
+:root .team-preview {
+  background:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.38) 24%, transparent 44%),
+    radial-gradient(circle at 84% 68%, rgba(var(--season-periwinkle-rgb), 0.16) 0%, transparent 22rem),
+    linear-gradient(180deg, hsl(210, 100%, 98%) 0%, var(--season-ice) 45%, #e8eefb 100%);
+}
+
+:root .service-hero-page {
+  background:
+    radial-gradient(circle at 90% 18%, rgba(var(--season-periwinkle-rgb), 0.22) 0%, transparent 22rem),
+    radial-gradient(circle at 10% 78%, rgba(var(--season-twilight-rgb), 0.14) 0%, transparent 22rem),
+    linear-gradient(180deg, rgba(245, 248, 255, 0.94) 0%, rgba(229, 236, 250, 0.82) 100%);
+}
+
+:root .compact-cta-section {
+  background:
+    radial-gradient(circle at 82% 16%, rgba(var(--season-periwinkle-rgb), 0.18) 0%, transparent 16rem),
+    linear-gradient(180deg, rgba(229, 236, 250, 0.55), rgba(245, 248, 255, 0.92));
+}
+
+/* Homepage "Let's Make Your Space Spotless": blue-to-teal becomes twilight navy to periwinkle blue */
+:root .estimate-section {
+  background: linear-gradient(135deg, var(--season-navy) 0%, #2b4270 48%, var(--season-twilight) 100%);
+}
+
+/* Footer: blue-to-teal becomes navy-to-twilight, to sit under the quote section */
+:root .main-footer {
+  background: linear-gradient(135deg, #1b3563 0%, var(--season-navy) 52%, #3a5288 100%);
+}
+
+/* ---- Decorative dot patterns: teal dots become periwinkle ---- */
+:root .team-preview::before,
+:root .team-showcase-grid::after,
+:root .home-services::before,
+:root .reviews-section::before,
+:root .about-hero::before,
+:root .about-team-section::before,
+:root .services-page-container::after,
+:root .service-hero-page::before,
+:root .service-details-section::before,
+:root body.global-bg::before,
+:root body.global-bg::after {
+  background-image: radial-gradient(rgba(var(--season-periwinkle-rgb), 0.36) 1.3px, transparent 1.3px);
+}
+
+:root .compact-cta-bar::before {
+  background-image: radial-gradient(rgba(var(--season-periwinkle-rgb), 0.34) 1.2px, transparent 1.2px);
+}
+
+/* ---- Small accent lines under eyebrows / headings ---- */
+:root .team-preview-header::before,
+:root .home-services-kicker::after,
+:root .reviews-container::before,
+:root .about-kicker::after,
+:root .services-eyebrow::after {
+  background: linear-gradient(90deg, var(--season-twilight), var(--season-periwinkle));
+}
+
+/* ---- Offset shapes behind photos and videos ---- */
+:root .service-hero-image::before {
+  background: linear-gradient(135deg, rgba(var(--season-twilight-rgb), 0.2), rgba(var(--season-periwinkle-rgb), 0.32));
+}
+
+:root .about-leadership::before {
+  background: linear-gradient(135deg, rgba(var(--season-twilight-rgb), 0.2), rgba(var(--season-periwinkle-rgb), 0.22));
+}
+
+/* ---- Icon tints and small accents ---- */
+:root .home-service-icon,
+:root .card-icon-badge,
+:root .about-value-icon {
+  background: linear-gradient(135deg, rgba(var(--season-twilight-rgb), 0.12), rgba(var(--season-periwinkle-rgb), 0.22));
+}
+
+:root .home-service-link:hover .home-service-icon {
+  color: var(--season-twilight-dark);
+}
+
+:root .compact-cta-icon {
+  background: linear-gradient(135deg, var(--season-twilight), var(--season-periwinkle));
+}
+
+:root .service-card-v2:hover {
+  border-color: rgba(var(--season-periwinkle-rgb), 0.55);
+}
+
+:root .about-team-list span {
+  background-color: rgba(var(--season-periwinkle-rgb), 0.2);
+  color: var(--season-twilight-dark);
+}
+
+:root .about-text-link--muted {
+  color: var(--season-twilight-dark);
+}
+
+/* Dark feature cards: blue-to-teal becomes blue-to-twilight */
+:root .about-story-note {
+  background: linear-gradient(145deg, var(--color-blue) 0%, #23447f 58%, var(--season-twilight-dark) 100%);
+}
+
+:root .cta-card-v2 {
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-navy-cta) 52%, var(--season-twilight-dark) 100%);
+}
+
+/* ---- Quote / estimate forms (estimate page + homepage quote section only;
+        the hero's scroll-triggered form is left as is) ---- */
+:root .estimate-form-wrapper {
+  background-color: var(--season-white) !important;
+  border-color: var(--season-periwinkle) !important;
+}
+
+:root .estimate-form-wrapper .form-control {
+  border: 1px solid var(--season-periwinkle) !important;
+}
+
+:root .estimate-form-wrapper .form-control:focus {
+  border-color: var(--season-twilight) !important;
+  border-width: 2px !important;
+  box-shadow: 0 0 0 4px rgba(var(--season-twilight-rgb), 0.22);
+}
+
+:root .estimate-form-wrapper .btn-primary {
+  background-color: var(--season-twilight) !important;
+  box-shadow: 0 6px 16px rgba(var(--season-twilight-rgb), 0.35) !important;
+}
+
+:root .estimate-form-wrapper .btn-primary:hover,
+:root .estimate-form-wrapper .btn-primary:focus-visible {
+  background-color: var(--season-twilight-dark) !important;
+}
+
+/* =========================================================================
+   ESTIMATE PAGE (estimate.html): winter twilight background + snowfall.
+   The daytime photo (assets/hero_house.png) and its white veil are only hidden,
+   not removed: deleting the @import brings them straight back.
+   To swap in a different background later, replace the `background` below
+   (for example with a url(...) image); nothing else depends on it.
+   ========================================================================= */
+:root .ep-bg-image,
+:root .ep-bg-overlay {
+  display: none;
+}
+
+:root .ep-page-wrapper {
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 0%, rgba(245, 248, 255, 0.95) 0%, rgba(245, 248, 255, 0) 70%),
+    radial-gradient(circle at 88% 92%, rgba(var(--season-twilight-rgb), 0.5) 0%, rgba(var(--season-twilight-rgb), 0) 48%),
+    radial-gradient(circle at 6% 96%, rgba(var(--season-twilight-rgb), 0.32) 0%, rgba(var(--season-twilight-rgb), 0) 40%),
+    linear-gradient(180deg, var(--season-ice) 0%, var(--season-periwinkle-soft) 36%, var(--season-periwinkle) 74%, #7189c9 100%);
+  isolation: isolate; /* keeps the snow's screen blend inside this section */
+}
+
+:root .ep-page-wrapper .seasonal-snow {
+  --snow-strength: 0.85;
+  z-index: 1; /* above the gradient, below .ep-container (z-index 2) */
+}
+
+/* Form card: muted twilight, solid (not translucent), with the icy-white form inside */
+:root .ep-form-card {
+  background: linear-gradient(160deg, var(--season-twilight) 0%, var(--season-twilight-dark) 100%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 28px 60px rgba(20, 39, 68, 0.22), 0 6px 16px rgba(20, 39, 68, 0.1);
+}
+
+:root .ep-form-header h2 {
+  color: #ffffff;
+}
+
+:root .ep-form-header p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+:root .ep-form-card .estimate-form-wrapper {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Contact cards: same twilight tone as the form card */
+:root .ep-card {
+  background-color: var(--season-twilight);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 30px rgba(20, 39, 68, 0.16);
+}
+
+:root .ep-card:not(.non-clickable):hover {
+  background-color: var(--season-twilight-dark);
+}
+
+:root .ep-card-icon {
+  color: var(--season-twilight-dark);
+}
+/* =========================================================================
+   CHRISTMAS GREETING CARD (homepage only; built by js/seasonal-greeting.js)
+   A fixed overlay in the bottom-left corner, mirroring the "Call Now!" button.
+   It never takes part in the page layout. --season-greeting switches it on.
+   Look: flat, hand-illustrated holiday stationery. Cream paper, cranberry type,
+   evergreen holly, a red ribbon bow; no gradients, metallics or glow.
+   ========================================================================= */
+:root {
+  --season-greeting: on;
+  --xmas-paper: #fbf5e9;      /* warm cream */
+  --xmas-cranberry: #9b2438;
+  --xmas-ribbon: #b8344a;     /* lighter red for the bow loops */
+  --xmas-ribbon-dark: #82192d;
+  --xmas-evergreen: #194d39;
+  --xmas-leaf: #2e6b4a;
+  --xmas-ink: #4a3632;        /* warm brown-black for the message */
+  --xmas-star: #c9963b;       /* flat mustard gold */
+}
+
+.xmas-card {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 1.5rem;
+  z-index: 9998; /* above the header (1000) and the snow; just under the Call Now button (9999) */
+  inline-size: 284px;
+  box-sizing: border-box;
+  padding: 0.7rem 1.35rem 1.15rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--xmas-cranberry);
+  background-color: var(--xmas-paper);
+  box-shadow: 0 10px 24px rgba(20, 39, 68, 0.18);
+  color: var(--xmas-ink);
+  text-align: center;
+
+  opacity: 0;
+  transform: translateX(calc(-100% - 2rem));
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stitched inner rule, like the border printed on a stationery card */
+.xmas-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(25, 77, 57, 0.4);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.xmas-card.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Scrolling down: slide back out to the left quickly, before the hero quote form appears */
+.xmas-card.is-visible.is-away {
+  opacity: 0;
+  transform: translateX(-1.5rem);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.xmas-card.is-closing {
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.xmas-card p {
+  margin: 0;
+}
+
+.xmas-card__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--xmas-evergreen);
+  line-height: 1.4;
+}
+
+.xmas-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--xmas-cranberry);
+  margin-block: 0.25rem 0.4rem !important;
+}
+
+.xmas-card__message {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--xmas-ink);
+}
+
+/* ---- Illustrations ---- */
+.xmas-card__bow {
+  display: block;
+  inline-size: 58px;
+  block-size: auto;
+  margin: 0 auto 0.2rem;
+  overflow: visible;
+}
+
+.xmas-card__loop {
+  fill: var(--xmas-ribbon);
+  stroke: var(--xmas-ribbon-dark);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.xmas-card__tail path {
+  fill: var(--xmas-cranberry);
+  stroke: var(--xmas-ribbon-dark);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.xmas-card__fold {
+  fill: none;
+  stroke: var(--xmas-ribbon-dark);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.xmas-card__knot {
+  fill: var(--xmas-ribbon-dark);
+}
+
+/* Ribbon tails sway gently from the knot */
+.xmas-card__tail {
+  transform-box: view-box;
+  transform-origin: 40px 17px;
+  animation: xmas-sway 4.2s ease-in-out infinite;
+}
+
+.xmas-card__tail--right {
+  animation-delay: -2.1s;
+}
+
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+.xmas-card__holly {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-start: 0.75rem;
+  inline-size: 40px;
+  block-size: auto;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.xmas-card__leaf {
+  fill: var(--xmas-leaf);
+  stroke: var(--xmas-evergreen);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.xmas-card__vein {
+  fill: none;
+  stroke: var(--xmas-evergreen);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.xmas-card__berry {
+  fill: var(--xmas-cranberry);
+  stroke: var(--xmas-ribbon-dark);
+  stroke-width: 0.8;
+}
+
+/* Two little stars either side of the bow, gently pulsing */
+.xmas-card__star {
+  position: absolute;
+  fill: var(--xmas-star);
+  pointer-events: none;
+  animation: xmas-star 3.6s ease-in-out infinite;
+}
+
+.xmas-card__star--a { inline-size: 11px; inset-block-start: 1.15rem; inset-inline-end: calc(50% + 2.4rem); }
+.xmas-card__star--b { inline-size: 9px;  inset-block-start: 0.85rem; inset-inline-start: calc(50% + 2.5rem); animation-delay: -1.8s; }
+
+@keyframes xmas-star {
+  0%, 100% { transform: scale(0.82) rotate(0deg); }
+  50%      { transform: scale(1) rotate(12deg); }
+}
+
+/* Close button */
+.xmas-card__close {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
+  z-index: 1;
+  inline-size: 28px;
+  block-size: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--xmas-cranberry);
+  border-radius: 50%;
+  background-color: var(--xmas-paper);
+  color: var(--xmas-cranberry);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.xmas-card__close svg {
+  inline-size: 11px;
+  block-size: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.xmas-card__close:hover {
+  background-color: var(--xmas-cranberry);
+  color: var(--xmas-paper);
+}
+
+.xmas-card__close:focus-visible {
+  outline: 2px solid var(--xmas-evergreen);
+  outline-offset: 2px;
+}
+
+/* Phones: a compact card that stops short of the round Call button (56px at 1.5rem from the right) */
+@media (max-width: 768px) {
+  .xmas-card {
+    inset-block-end: 1rem;
+    inset-inline-start: 0.75rem;
+    inline-size: min(272px, calc(100vw - 0.75rem - 56px - 1.5rem - 0.75rem));
+    padding: 0.8rem 3rem 0.85rem 1.05rem;
+    border-radius: 12px;
+    text-align: start;
+  }
+
+  .xmas-card::before {
+    inset: 4px;
+    border-radius: 8px;
+  }
+
+  .xmas-card__holly,
+  .xmas-card__star {
+    display: none;
+  }
+
+  /* The bow tucks into the bottom-right corner, under the close button */
+  .xmas-card__bow {
+    position: absolute;
+    inline-size: 38px;
+    inset-block-end: 0.55rem;
+    inset-inline-end: 0.55rem;
+    margin: 0;
+  }
+
+  .xmas-card__eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .xmas-card__title {
+    font-size: 1.45rem;
+    margin-block: 0.1rem 0.2rem !important;
+  }
+
+  .xmas-card__message {
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  .xmas-card__close {
+    inline-size: 26px;
+    block-size: 26px;
+    inset-block-start: 0.45rem;
+    inset-inline-end: 0.45rem;
+  }
+}
+
+/* Very small phones: keep just the greeting itself */
+@media (max-width: 360px) {
+  .xmas-card__message {
+    display: none;
+  }
+}
+
+/* Reduced motion: no slide, no swaying ribbon, no pulsing stars; just a short fade */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-card,
+  .xmas-card.is-visible.is-away,
+  .xmas-card.is-closing {
+    transform: none !important;
+    transition: opacity 0.2s linear, visibility 0s linear 0.2s;
+  }
+
+  .xmas-card.is-visible {
+    transition: opacity 0.2s linear;
+  }
+
+  .xmas-card__tail,
+  .xmas-card__star {
+    animation: none;
+  }
+}

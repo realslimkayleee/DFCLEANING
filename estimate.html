@@ -19,8 +19,14 @@
     <!-- ESTIMATE PAGE V2 (TWO-COLUMN LUXURY) -->
     <div class="ep-page-wrapper">
       <!-- Background Image Integration -->
-      <img src="assets/hero_house.png" alt="DF Cleaning services" class="ep-bg-image" />
+      <img src="assets/hero_house.png" alt="DF Cleaning services" class="ep-bg-image" loading="lazy" />
       <div class="ep-bg-overlay"></div>
+
+      <!-- Seasonal snowfall: decorative, hidden unless css/seasonal-christmas.css is active. See js/seasonal-snow.js -->
+      <video class="seasonal-snow" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <source src="assets/videos/snowfall-720p.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="seasonal-snow-toggle" aria-pressed="false">Pause snowfall</button>
       
       <div class="ep-container">
         <!-- LEFT COLUMN: INFO PANEL -->
@@ -77,5 +83,6 @@
   <site-footer root-path=""></site-footer>
 
   <script src="js/main.js"></script>
+  <script src="js/seasonal-snow.js" defer></script>
 </body>
 </html>

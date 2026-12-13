@@ -81,6 +81,11 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero-section" id="home-hero">
+      <!-- Seasonal snowfall: decorative, hidden unless css/seasonal-christmas.css is active. See js/seasonal-snow.js -->
+      <video class="seasonal-snow" data-snow-fade-on-scroll muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <source src="assets/videos/snowfall-720p.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="seasonal-snow-toggle" aria-pressed="false">Pause snowfall</button>
       <div class="container">
         <span class="hero-badge reveal-up" style="--delay: 0.1s;">Professional Cleaning Services</span>
         <div class="hero-title reveal-up" style="--delay: 0.2s;">Spotless Spaces.<br><em>Better living.</em></div>
@@ -131,7 +136,7 @@
 </article>
 
           <article class="about-leader-card about-leader-card--team reveal-up" style="--delay: 0.6s;">
-            <img src="assets/images/team.jpg" alt="DF Cleaning team">
+            <img src="assets/images/team-cleaners-home.jpg" alt="Four DF Cleaning professionals in uniform standing in front of a home" width="1536" height="1024" loading="lazy">
             <div class="about-leader-meta">
               <h2>Our Team</h2>
               <p>Cleaning Professionals</p>
@@ -314,13 +319,6 @@
       <div class="container estimate-container">
         <div class="estimate-card reveal-up" style="--delay: 0.1s;">
           <div class="estimate-intro">
-            <div class="estimate-icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
-                <polyline points="14 2 14 7 19 7"></polyline>
-                <path d="m9 15 2 2 4-4"></path>
-              </svg>
-            </div>
             <h2 class="estimate-title" id="estimate-title">Let's Make Your Space Spotless</h2>
             <p class="estimate-subtitle">Fill out the form and a member of our team will be in touch shortly.</p>
 
@@ -337,5 +335,8 @@
 
 
   <script src="js/main.js?v=sticky-form"></script>
+  <script src="js/seasonal-snow.js" defer></script>
+  <!-- Christmas greeting card (bottom-left). Delete this line to remove it. -->
+  <script src="js/seasonal-greeting.js" defer></script>
 </body>
 </html>
