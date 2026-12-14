@@ -17,7 +17,7 @@
 
   <main>
     <section class="service-hero-page" aria-labelledby="service-title">
-      <div class="container service-hero-layout">
+      <div class="container service-hero-layout service-hero-layout--video">
         <div class="service-hero-copy">
           <span class="about-kicker">Our Services</span>
           <h1 class="about-hero-title" id="service-title">Coaching</h1>
@@ -29,8 +29,14 @@
           </div>
         </div>
 
-        <figure class="service-hero-image">
-          <img src="../assets/services-images/coaching.webp" alt="Business coaching conversation and planning" loading="lazy">
+        <figure class="service-hero-image service-hero-image--video">
+          <!-- Plays muted and loops while on screen (js/main.js adds minimal pause and sound buttons). preload="none": nothing downloads until it starts. -->
+          <video class="service-hero-video" controls muted loop playsinline preload="none" width="720" height="1280"
+                 poster="../assets/videos/coaching-business-poster.jpg" aria-describedby="coaching-video-desc">
+            <source src="../assets/videos/coaching-business.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="../assets/videos/coaching-business.mp4">Download the video</a>.
+          </video>
+          <figcaption id="coaching-video-desc" class="visually-hidden">Video: a DF Cleaning team member talks through the coaching service.</figcaption>
         </figure>
       </div>
     </section>
