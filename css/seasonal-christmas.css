@@ -505,6 +505,14 @@
   outline-offset: 2px;
 }
 
+/* Bigger tap area for the close button (the visible circle is unchanged) */
+.xmas-card__close::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
 /* Phones: a compact card that stops short of the round Call button (56px at 1.5rem from the right) */
 @media (max-width: 768px) {
   .xmas-card {
@@ -555,6 +563,13 @@
     block-size: 26px;
     inset-block-start: 0.45rem;
     inset-inline-end: 0.45rem;
+  }
+}
+
+/* Very short screens (landscape phones): the card would sit on top of the hero headline, so it is not shown */
+@media (max-height: 500px) {
+  .xmas-card {
+    display: none !important;
   }
 }
 

@@ -20,97 +20,119 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap');
 
-:root {
-  --font-heading: 'Libre Baskerville', Baskerville, Georgia, 'Times New Roman', serif;
-  --font-text: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+/* Safe fallback: the whole experiment only applies in browsers that support font-size-adjust
+   (Chrome/Edge 127+, Safari 17+, Firefox). Older browsers keep the original Cormorant
+   Garamond + Nunito Sans typography that the layout was first built around, so nothing in them
+   renders oversized. */
+@supports (font-size-adjust: 0.5) {
 
-  /* Optical sizing (x-height as a share of the font size). Tune these two to compare. */
-  --type-adjust-heading: 0.44; /* Baskerville at ~83% of its natural size */
-  --type-adjust-text: 0.47;    /* Inter at ~86% of its natural size */
-  --type-adjust-ui: 0.49;      /* nav, top bar, header buttons: matches the old Nunito Sans */
+  :root {
+    --font-heading: 'Libre Baskerville', Baskerville, Georgia, 'Times New Roman', serif;
+    --font-text: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  --font-serif: var(--font-heading);
-  --font-sans: var(--font-text);
-  --font-body: var(--font-text);
-  --font-ui: var(--font-text);
-}
+    /* Optical sizing (x-height as a share of the font size). Tune these two to compare. */
+    --type-adjust-heading: 0.44; /* Baskerville at ~83% of its natural size */
+    --type-adjust-text: 0.47;    /* Inter at ~86% of its natural size */
+    --type-adjust-ui: 0.49;      /* nav, top bar, header buttons: matches the old Nunito Sans */
 
-/* ---- Optical size: text by default, headings and UI chrome override ---- */
-:root body {
-  font-size-adjust: var(--type-adjust-text);
-}
+    --font-serif: var(--font-heading);
+    --font-sans: var(--font-text);
+    --font-body: var(--font-text);
+    --font-ui: var(--font-text);
+  }
 
-:root .site-header-fixed,
-:root .seasonal-snow-toggle,
-:root .floating-call-text {
-  font-size-adjust: var(--type-adjust-ui);
-}
+  /* ---- Optical size: text by default, headings and UI chrome override ---- */
+  :root body {
+    font-size-adjust: var(--type-adjust-text);
+  }
 
-/* ---- Headings that were set in --font-sans keep the serif ---- */
-:root :is(h1, h2, h3, h4, h5, h6),
-:root .about-hero-title,
-:root .sticky-quote-form-header h3,
-:root .ep-form-header h2 {
-  font-family: var(--font-heading);
-}
+  :root .site-header-fixed,
+  :root .seasonal-snow-toggle,
+  :root .floating-call-text {
+    font-size-adjust: var(--type-adjust-ui);
+  }
 
-/* Two headings carry an inline font-family (the shared form title in js/main.js and thanks.html) */
-:root :is(h1, h2, h3)[style*="--font-sans"] {
-  font-family: var(--font-heading) !important;
-}
+  /* ---- Headings that were set in --font-sans keep the serif ---- */
+  :root :is(h1, h2, h3, h4, h5, h6),
+  :root .about-hero-title,
+  :root .sticky-quote-form-header h3,
+  :root .ep-form-header h2 {
+    font-family: var(--font-heading);
+  }
 
-/* Everything drawn in the heading font gets the heading optical size */
-:root :is(h1, h2, h3, h4, h5, h6),
-:root :is(.hero-title, .seo-heading, .team-preview-title, .reviews-title, .estimate-title,
-          .about-hero-title, .services-headline, .card-title-v2, .cta-title-v2,
-          .hero-service-cities li, .font-serif, .xmas-card__title) {
-  font-size-adjust: var(--type-adjust-heading);
-}
+  /* Two headings carry an inline font-family (the shared form title in js/main.js and thanks.html) */
+  :root :is(h1, h2, h3)[style*="--font-sans"] {
+    font-family: var(--font-heading) !important;
+  }
 
-/* ---- Weights ----
-   Cormorant needed 800-900 to hold its own; Baskerville is sturdier. Large display
-   headings use the regular weight (the hero title already did), mid-size headings
-   stay bold (700). Classes are listed explicitly so nothing else is touched. */
-:root :is(.estimate-title, .about-hero-title, .team-preview-title, .team-preview-title em,
-          .reviews-title, .home-services-title, .services-headline, .ep-headline-group h1,
-          .seo-heading, .cta-title-v2, .about-story-card h2, .about-team-copy h2,
-          .about-values-header h2) {
-  font-weight: 400;
-}
+  /* Everything drawn in the heading font gets the heading optical size */
+  :root :is(h1, h2, h3, h4, h5, h6),
+  :root :is(.hero-title, .seo-heading, .team-preview-title, .reviews-title, .estimate-title,
+            .about-hero-title, .services-headline, .card-title-v2, .cta-title-v2,
+            .hero-service-cities li, .font-serif, .xmas-card__title) {
+    font-size-adjust: var(--type-adjust-heading);
+  }
 
-:root :is(.card-title-v2, .about-value-card h3, .service-detail-card h3, .team-person-meta h3,
-          .footer-column h3, .estimate-intro h3, .about-leader-meta h2, .service-card h2,
-          .ep-form-header h2) {
-  font-weight: 700;
-}
+  /* ---- Weights ----
+     Cormorant needed 800-900 to hold its own; Baskerville is sturdier. Large display
+     headings use the regular weight (the hero title already did), mid-size headings
+     stay bold (700). Classes are listed explicitly so nothing else is touched. */
+  :root :is(.estimate-title, .about-hero-title, .team-preview-title, .team-preview-title em,
+            .reviews-title, .home-services-title, .services-headline, .ep-headline-group h1,
+            .seo-heading, .cta-title-v2, .about-story-card h2, .about-team-copy h2,
+            .about-values-header h2) {
+    font-weight: 400;
+  }
 
-/* Homepage hero headline: regular weight on both lines, to match the lighter
-   "Professional Cleaning for Every Space." heading (400). It was 500. */
-:root #home-hero .hero-title,
-:root #home-hero .hero-title em {
-  font-weight: 400;
-}
+  :root :is(.card-title-v2, .about-value-card h3, .service-detail-card h3, .team-person-meta h3,
+            .footer-column h3, .estimate-intro h3, .about-leader-meta h2, .service-card h2,
+            .ep-form-header h2) {
+    font-weight: 700;
+  }
 
-/* Body copy that was bold only to keep Cormorant legible: Inter reads well at medium */
-:root :is(.section-subtitle, .about-hero-lede, .about-story-note p, .about-team-list li,
-          .ep-headline-group p, .estimate-service-list span) {
-  font-weight: 500;
-}
+  /* Homepage hero headline: regular weight on both lines, to match the lighter
+     "Professional Cleaning for Every Space." heading (400). It was 500. */
+  :root #home-hero .hero-title,
+  :root #home-hero .hero-title em {
+    font-weight: 400;
+  }
 
-/* Form labels: medium rather than heavy */
-:root :is(.form-label, .estimate-field label, .estimate-form-label) {
-  font-weight: 500;
-}
+  /* Body copy that was bold only to keep Cormorant legible: Inter reads well at medium */
+  :root :is(.section-subtitle, .about-hero-lede, .about-story-note p, .about-team-list li,
+            .ep-headline-group p, .estimate-service-list span) {
+    font-weight: 500;
+  }
 
-/* ---- Wrapping fixes (Baskerville is wider than Cormorant) ---- */
-/* Two side-column headings: slightly smaller so they keep their original three lines */
-:root :is(.home-services-title, .about-team-copy h2) {
-  font-size-adjust: 0.42;
-}
+  /* Form labels: medium rather than heavy */
+  :root :is(.form-label, .estimate-field label, .estimate-form-label) {
+    font-weight: 500;
+  }
 
-/* Phones: keep "Request Estimate." on one line, as before */
-@media (max-width: 600px) {
-  :root .ep-headline-group h1 {
-    font-size: min(3rem, 11vw);
+  /* ---- Wrapping fixes (Baskerville is wider than Cormorant) ---- */
+  /* Two side-column headings: slightly smaller so they keep their original three lines */
+  :root :is(.home-services-title, .about-team-copy h2) {
+    font-size-adjust: 0.42;
+  }
+
+  /* Phones: keep "Request Estimate." on one line, as before */
+  @media (max-width: 600px) {
+    :root .ep-headline-group h1 {
+      font-size: min(3rem, 11vw);
+    }
+  }
+
+  /* Narrow two-column range (851-960px): the heading column is only ~360px wide there */
+  @media (min-width: 851px) and (max-width: 960px) {
+    :root .ep-headline-group h1 {
+      font-size: min(3rem, 5vw);
+    }
+  }
+
+  /* Tall large monitors (taller than 920px, wider than 1280px): keep "Request Estimate." on one line.
+     Baskerville is wider than the original font, and at 4.5rem it wrapped onto two lines. */
+  @media (min-width: 1281px) and (min-height: 921px) {
+    :root .ep-headline-group h1 {
+      font-size: 4rem;
+    }
   }
 }
